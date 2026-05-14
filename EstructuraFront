@@ -1,0 +1,227 @@
+com.eventify.app
+│
+├── core/
+│   ├── network/
+│   │   ├── RetrofitClient.kt               # instancia singleton de Retrofit
+│   │   ├── AuthInterceptor.kt              # agrega Bearer token a cada request
+│   │   └── ApiResult.kt                    # sealed class Success / Error / Loading
+│   ├── storage/
+│   │   └── DataStoreManager.kt             # wrapper de DataStore<Preferences>
+│   ├── di/
+│   │   └── NetworkModule.kt                # @Provides Retrofit, OkHttp, DataStore
+│   ├── utils/
+│   │   ├── Extensions.kt                   # extensiones Kotlin generales
+│   │   └── ResourceState.kt                # sealed class de estado de UI genérico
+│   └── ui/
+│       └── theme/
+│           ├── Color.kt
+│           ├── Typography.kt
+│           ├── Theme.kt
+│           └── Shape.kt
+│
+├── iam/
+│   ├── data/
+│   │   ├── remote/
+│   │   │   └── AuthApiService.kt           # @POST sign-in, sign-up
+│   │   ├── dto/
+│   │   │   ├── SignInRequestDto.kt
+│   │   │   ├── SignUpRequestDto.kt
+│   │   │   └── AuthResponseDto.kt          # token, userId, email
+│   │   ├── mapper/
+│   │   │   └── AuthMapper.kt               # AuthResponseDto → Session
+│   │   └── repository/
+│   │       └── AuthRepositoryImpl.kt       # impl. de IAuthRepository
+│   │
+│   ├── domain/
+│   │   ├── model/
+│   │   │   ├── User.kt                     # entidad de dominio
+│   │   │   └── Session.kt                  # token + userId + email
+│   │   ├── repository/
+│   │   │   └── IAuthRepository.kt          # contrato (interfaz)
+│   │   └── usecase/
+│   │       ├── SignInUseCase.kt
+│   │       ├── SignUpUseCase.kt
+│   │       └── GetStoredTokenUseCase.kt
+│   │
+│   ├── presentation/
+│   │   ├── SignInScreen.kt                 # Composable
+│   │   ├── SignUpScreen.kt                 # Composable
+│   │   ├── AuthViewModel.kt                # @HiltViewModel
+│   │   ├── AuthUiState.kt                  # data class de estado
+│   │   └── AuthUiEvent.kt                  # sealed class (NavigateHome, ShowError…)
+│   │
+│   └── di/
+│       └── IamModule.kt                    # @Provides AuthApiService, AuthRepositoryImpl
+│
+├── profiles/
+│   ├── data/
+│   │   ├── remote/
+│   │   │   ├── ProfileApiService.kt        # @GET/@POST profiles
+│   │   │   ├── AlbumApiService.kt          # @GET/@POST/@PUT/@DELETE albums
+│   │   │   └── CatalogApiService.kt        # @GET/@POST/@PUT/@DELETE service-catalogs
+│   │   ├── dto/
+│   │   │   ├── ProfileResponseDto.kt
+│   │   │   ├── CreateProfileRequestDto.kt
+│   │   │   ├── AlbumResponseDto.kt
+│   │   │   ├── CreateAlbumRequestDto.kt
+│   │   │   ├── ServiceCatalogResponseDto.kt
+│   │   │   └── CreateCatalogRequestDto.kt
+│   │   ├── mapper/
+│   │   │   ├── ProfileMapper.kt            # ProfileResponseDto → Profile
+│   │   │   ├── AlbumMapper.kt              # AlbumResponseDto → Album
+│   │   │   └── CatalogMapper.kt            # ServiceCatalogResponseDto → ServiceCatalog
+│   │   └── repository/
+│   │       ├── ProfileRepositoryImpl.kt
+│   │       ├── AlbumRepositoryImpl.kt
+│   │       └── CatalogRepositoryImpl.kt
+│   │
+│   ├── domain/
+│   │   ├── model/
+│   │   │   ├── Profile.kt
+│   │   │   ├── Album.kt
+│   │   │   └── ServiceCatalog.kt
+│   │   ├── repository/
+│   │   │   ├── IProfileRepository.kt
+│   │   │   ├── IAlbumRepository.kt
+│   │   │   └── ICatalogRepository.kt
+│   │   └── usecase/
+│   │       ├── GetProfileByIdUseCase.kt
+│   │       ├── GetProfileByEmailUseCase.kt
+│   │       ├── CreateProfileUseCase.kt
+│   │       ├── GetAlbumsByProfileUseCase.kt
+│   │       ├── CreateAlbumUseCase.kt
+│   │       ├── UpdateAlbumUseCase.kt
+│   │       ├── DeleteAlbumUseCase.kt
+│   │       ├── GetCatalogsByProfileUseCase.kt
+│   │       ├── CreateCatalogUseCase.kt
+│   │       ├── UpdateCatalogUseCase.kt
+│   │       └── DeleteCatalogUseCase.kt
+│   │
+│   ├── presentation/
+│   │   ├── ProfileScreen.kt                # perfil del organizador
+│   │   ├── ProfileViewModel.kt
+│   │   ├── ProfileUiState.kt
+│   │   ├── album/
+│   │   │   ├── AlbumListScreen.kt
+│   │   │   ├── AlbumDetailScreen.kt
+│   │   │   ├── AlbumViewModel.kt
+│   │   │   └── AlbumUiState.kt
+│   │   └── catalog/
+│   │       ├── CatalogListScreen.kt
+│   │       ├── CatalogDetailScreen.kt
+│   │       ├── CatalogViewModel.kt
+│   │       └── CatalogUiState.kt
+│   │
+│   └── di/
+│       └── ProfilesModule.kt
+│
+├── planning/
+│   ├── data/
+│   │   ├── remote/
+│   │   │   ├── SocialEventApiService.kt    # @GET/@POST/@PUT/@DELETE social-events
+│   │   │   ├── QuoteApiService.kt          # @GET/@POST/@PUT/@DELETE quotes
+│   │   │   └── ServiceItemApiService.kt    # @GET/@POST/@PUT/@DELETE service-items
+│   │   ├── dto/
+│   │   │   ├── SocialEventResponseDto.kt
+│   │   │   ├── CreateSocialEventRequestDto.kt
+│   │   │   ├── UpdateSocialEventRequestDto.kt
+│   │   │   ├── QuoteResponseDto.kt
+│   │   │   ├── CreateQuoteRequestDto.kt
+│   │   │   ├── UpdateQuoteRequestDto.kt
+│   │   │   ├── ServiceItemResponseDto.kt
+│   │   │   └── CreateServiceItemRequestDto.kt
+│   │   ├── mapper/
+│   │   │   ├── SocialEventMapper.kt
+│   │   │   ├── QuoteMapper.kt
+│   │   │   └── ServiceItemMapper.kt
+│   │   └── repository/
+│   │       ├── SocialEventRepositoryImpl.kt
+│   │       ├── QuoteRepositoryImpl.kt
+│   │       └── ServiceItemRepositoryImpl.kt
+│   │
+│   ├── domain/
+│   │   ├── model/
+│   │   │   ├── SocialEvent.kt              # id, title, date, status, customerId
+│   │   │   ├── Quote.kt                    # id, socialEventId, organizerId, status
+│   │   │   ├── ServiceItem.kt              # id, quoteId, name, price, quantity
+│   │   │   └── QuoteStatus.kt              # enum: PENDING, CONFIRMED, REJECTED
+│   │   ├── repository/
+│   │   │   ├── ISocialEventRepository.kt
+│   │   │   ├── IQuoteRepository.kt
+│   │   │   └── IServiceItemRepository.kt
+│   │   └── usecase/
+│   │       ├── socialevent/
+│   │       │   ├── GetAllSocialEventsUseCase.kt
+│   │       │   ├── GetSocialEventsByCustomerUseCase.kt
+│   │       │   ├── GetSocialEventsByStatusUseCase.kt
+│   │       │   ├── CreateSocialEventUseCase.kt
+│   │       │   ├── UpdateSocialEventUseCase.kt
+│   │       │   └── DeleteSocialEventUseCase.kt
+│   │       ├── quote/
+│   │       │   ├── GetQuoteByIdUseCase.kt
+│   │       │   ├── GetQuotesByOrganizerUseCase.kt
+│   │       │   ├── CreateQuoteUseCase.kt
+│   │       │   ├── UpdateQuoteUseCase.kt
+│   │       │   ├── ConfirmQuoteUseCase.kt
+│   │       │   ├── RejectQuoteUseCase.kt
+│   │       │   └── DeleteQuoteUseCase.kt
+│   │       └── serviceitem/
+│   │           ├── GetServiceItemsUseCase.kt
+│   │           ├── AddServiceItemUseCase.kt
+│   │           ├── UpdateServiceItemUseCase.kt
+│   │           └── DeleteServiceItemUseCase.kt
+│   │
+│   ├── presentation/
+│   │   ├── socialevent/
+│   │   │   ├── SocialEventListScreen.kt
+│   │   │   ├── SocialEventDetailScreen.kt
+│   │   │   ├── SocialEventFormScreen.kt    # crear / editar
+│   │   │   ├── SocialEventViewModel.kt
+│   │   │   └── SocialEventUiState.kt
+│   │   └── quote/
+│   │       ├── QuoteListScreen.kt
+│   │       ├── QuoteDetailScreen.kt
+│   │       ├── QuoteFormScreen.kt
+│   │       ├── ServiceItemSection.kt       # Composable de items dentro del detalle
+│   │       ├── QuoteViewModel.kt
+│   │       └── QuoteUiState.kt
+│   │
+│   └── di/
+│       └── PlanningModule.kt
+│
+├── operation/
+│   ├── data/
+│   │   ├── remote/
+│   │   │   └── ReviewApiService.kt         # @GET/@POST/@PUT reviews
+│   │   ├── dto/
+│   │   │   ├── ReviewResponseDto.kt
+│   │   │   └── CreateReviewRequestDto.kt   # incluir socialEventId (bug conocido)
+│   │   ├── mapper/
+│   │   │   └── ReviewMapper.kt
+│   │   └── repository/
+│   │       └── ReviewRepositoryImpl.kt
+│   │
+│   ├── domain/
+│   │   ├── model/
+│   │   │   └── Review.kt                   # id, profileId, socialEventId, rating, comment
+│   │   ├── repository/
+│   │   │   └── IReviewRepository.kt
+│   │   └── usecase/
+│   │       ├── GetReviewsByProfileUseCase.kt
+│   │       ├── CreateReviewUseCase.kt
+│   │       └── UpdateReviewUseCase.kt
+│   │
+│   ├── presentation/
+│   │   ├── ReviewListScreen.kt
+│   │   ├── ReviewFormScreen.kt
+│   │   ├── ReviewViewModel.kt
+│   │   └── ReviewUiState.kt
+│   │
+│   └── di/
+│       └── OperationModule.kt
+│
+├── navigation/
+│   ├── AppNavGraph.kt                      # NavHost con todas las rutas
+│   └── Screen.kt                           # sealed class con rutas nombradas
+│
+└── EventifyApp.kt                          # @HiltAndroidApp Application class
